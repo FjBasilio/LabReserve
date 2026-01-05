@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LabReserve</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="d-flex">
+        @if (User.Identity.IsAuthenticated)
+        {
+            <!-- Sidebar -->
+            <nav id="sidebar" class="bg-white border-end" style="min-width: 250px; min-height: 100vh;">
+                <div class="sidebar-header p-4 d-flex align-items-center justify-content-center">
+                   <img src="~/images/logo.png" alt="LabReserve" style="max-height: 50px; max-width: 100%;" />
+                </div>
+                
+                <ul class="list-unstyled components p-2">
+                    <li class="mb-2">
+                        <a asp-controller="Home" asp-action="Index" class="nav-link text-dark p-3 rounded @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" ? "active-link" : "")">
+                            <i class="bi bi-grid-fill me-2"></i> Dashboard
+                        </a>
+                    </li>                    
+                    <li class="mb-2">
+                        <a asp-controller="Reservas" asp-action="Calendario" class="nav-link text-dark p-3 rounded @(ViewContext.RouteData.Values["Action"]?.ToString() == "Calendario" ? "active-link" : "")">
+                            <i class="bi bi-calendar3 me-2"></i> Calendario
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a asp-controller="Reservas" asp-action="Create" class="nav-link text-dark p-3 rounded @(ViewContext.RouteData.Values["Action"]?.ToString() == "Create" ? "active-link" : "")">
+                            <i class="bi bi-calendar-plus me-2"></i> Reservar
+                        </a>
+                    </li>
+                     <li class="mb-2">
+                        <a asp-controller="Reservas" asp-action="MisReservas" class="nav-link text-dark p-3 rounded @(ViewContext.RouteData.Values["Action"]?.ToString() == "MisReservas" ? "active-link" : "")">
+                            <i class="bi bi-list-check me-2"></i> Mis Reservas
+                        </a>
+                    </li>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="mb-2">
+                            <a asp-controller="Recursos" asp-action="Index" class="nav-link text-dark p-3 rounded @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Recursos" ? "active-link" : "")">
+                                <i class="bi bi-pc-display me-2"></i> Recursos
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="mb-2 mt-4">
+                            <span class="text-uppercase text-muted small fw-bold px-3">Admin</span>
+                        </li>
+                        <li class="mb-2">
+                             <a asp-controller="Reservas" asp-action="Index" class="nav-link text-dark p-3 rounded">
+                                <i class="bi bi-gear me-2"></i> Administración
+                            </a>
+                        </li>
+                         <li class="mb-2">
+                             <a asp-controller="Usuarios" asp-action="Index" class="nav-link text-dark p-3 rounded">
+                                <i class="bi bi-people me-2"></i> Usuarios
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+
+        <!-- Page Content -->
+        <div id="content" class="w-100">
+            <!-- Header -->
+            <header class="bg-white border-bottom p-3 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-secondary d-md-none me-3" onclick="toggleSidebar()">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <h5 class="m-0 text-muted">@ViewData["Title"]</h5>
+                </div>
+                
+                <div class="user-info d-flex align-items-center">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <div class="d-flex align-items-center">
+                            <div class="avatar bg-light text-primary rounded-circle me-2 d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;">
+                                @User.Identity.Name.Substring(0,1).ToUpper()
+                            </div>
+                            <div class="d-none d-md-block me-3">
+                                <div class="fw-bold" style="font-size: 0.9rem;">@User.Identity.Name</div>
+                                <div class="text-muted small">@User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.Role)?.Value</div>
+                            </div>
+                            <!-- Logout Button in Header -->
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                                <button type="submit" class="btn btn-outline-danger btn-sm border-0" title="Salir">
+                                    <i class="bi bi-box-arrow-right fs-5"></i>
+                                </button>
+                            </form>
+                        </div>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-sm">Ingresar</a>
+                    }
+                </div>
+            </header>
+
+            <main class="p-4" style="background-color: #f8f9fa; min-height: calc(100vh - 70px);">
+                <partial name="_Alerts" />
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        function toggleSidebar() {
+            var sidebar = document.getElementById('sidebar');
+            var overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            // Also toggle the d-none class if we are using it for base visibility logic in desktop
+            // But with CSS media queries handling 'margin-left', we might not need d-none on the element itself if we handle it via CSS.
+            // However, the original code had 'd-none d-md-block'. 
+            // Let's remove 'd-none' from the element in the view and handle hiding via CSS on mobile.
+        }
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

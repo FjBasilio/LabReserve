@@ -1,0 +1,23 @@
+# Build
+bin/
+obj/
+publish/
+
+# Visual Studio / IDE
+.vs/
+.idea/
+
+# Logs
+*.log
+
+# User-specific files
+*.user
+*.suo
+
+# App settings sensibles
+appsettings.Development.json
+appsettings.Production.json
+
+# OS
+Thumbs.db
+.DS_Store

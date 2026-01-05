@@ -1,0 +1,13 @@
+﻿  Determinando los proyectos que se van a restaurar...
+  Todos los proyectos est├ín actualizados para la restauraci├│n.
+C:\Users\fjan1\Documents\repos\LabReserve\Services\IEmailService.cs(3,18): error CS0101: El espacio de nombres 'LabReserve.Services' ya contiene una definici├│n para 'IEmailService' [C:\Users\fjan1\Documents\repos\LabReserve\LabReserve.csproj]
+C:\Users\fjan1\Documents\repos\LabReserve\Services\IEmailService.cs(5,10): error CS0111: El tipo 'IEmailService' ya define un miembro denominado 'SendEmailAsync' con los mismos tipos de par├ímetro [C:\Users\fjan1\Documents\repos\LabReserve\LabReserve.csproj]
+
+ERROR al compilar.
+
+C:\Users\fjan1\Documents\repos\LabReserve\Services\IEmailService.cs(3,18): error CS0101: El espacio de nombres 'LabReserve.Services' ya contiene una definici├│n para 'IEmailService' [C:\Users\fjan1\Documents\repos\LabReserve\LabReserve.csproj]
+C:\Users\fjan1\Documents\repos\LabReserve\Services\IEmailService.cs(5,10): error CS0111: El tipo 'IEmailService' ya define un miembro denominado 'SendEmailAsync' con los mismos tipos de par├ímetro [C:\Users\fjan1\Documents\repos\LabReserve\LabReserve.csproj]
+    0 Advertencia(s)
+    2 Errores
+
+Tiempo transcurrido 00:00:01.15

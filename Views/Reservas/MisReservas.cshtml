@@ -1,0 +1,65 @@
+@model IEnumerable<dynamic>
+@{
+    ViewData["Title"] = "Mis Reservas";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Mis Reservas</h2>
+    <a asp-action="Create" class="btn btn-primary">Nueva Reserva</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+                <th>Folio</th>
+                <th>Recurso</th>
+                <th>Inicio</th>
+                <th>Fin</th>
+                <th>Estado</th>
+                <th>Motivo Cancelación</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><span class="badge bg-secondary">@(item.Folio ?? "-")</span></td>
+                    <td>@item.RecursoNombre</td>
+                    <td>@(((DateTime)item.FechaInicio).ToString("dd/MM/yyyy HH:mm"))</td>
+                    <td>@(((DateTime)item.FechaFin).ToString("dd/MM/yyyy HH:mm"))</td>
+                    <td>
+                        <span class="badge @(item.Estado == "Confirmada" ? "bg-success" : "bg-danger")">
+                            @item.Estado
+                        </span>
+                    </td>
+                    <td>@(item.MotivoCancelacion ?? "-")</td>
+                    <td>
+                        @if (item.Estado == "Confirmada" && (DateTime)item.FechaInicio > DateTime.Now)
+                        {
+                            <form asp-action="Cancelar" method="post" id="form-cancel-@item.Id">
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <input type="hidden" name="motivo" id="motivo-@item.Id" />
+                                <button type="button" class="btn btn-danger btn-sm" onclick="cancelarReserva(@item.Id)">Cancelar</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        function cancelarReserva(id) {
+            var motivo = prompt("Por favor, ingrese el motivo de la cancelación:");
+            if (motivo != null && motivo.trim() !== "") {
+                document.getElementById("motivo-" + id).value = motivo;
+                document.getElementById("form-cancel-" + id).submit();
+            } else if (motivo != null) {
+                alert("El motivo es obligatorio para cancelar.");
+            }
+        }
+    </script>
+}

@@ -1,0 +1,75 @@
+@model LabReserve.Models.Recurso
+@{
+    ViewData["Title"] = "Editar Recurso";
+}
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <h3>Editar Recurso</h3>
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label asp-for="Nombre" class="form-label"></label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Tipo" class="form-label"></label>
+                <select asp-for="Tipo" class="form-select">
+                    <option value="Laboratorio">Laboratorio</option>
+                    <option value="Equipo de Cómputo">Equipo de Cómputo</option>
+                    <option value="Proyector">Proyector</option>
+                </select>
+                <span asp-validation-for="Tipo" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Ubicacion" class="form-label">Ubicación</label>
+                <input asp-for="Ubicacion" class="form-control" />
+                <span asp-validation-for="Ubicacion" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Capacidad" class="form-label"></label>
+                <input asp-for="Capacidad" type="number" class="form-control" />
+                <span asp-validation-for="Capacidad" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Estado" class="form-label"></label>
+                <select asp-for="Estado" class="form-select">
+                    <option value="Funcional">Funcional</option>
+                    <option value="Mantenimiento">Mantenimiento</option>
+                    <option value="Fuera de Servicio">Fuera de Servicio</option>
+                </select>
+                <span asp-validation-for="Estado" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label name="observaciones" class="form-label">Observaciones de Cambio de Estado (opcional)</label>
+                <textarea name="observaciones" class="form-control" placeholder="Describa el motivo del cambio de estado o mantenimiento..."></textarea>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Descripcion" class="form-label"></label>
+                <textarea asp-for="Descripcion" class="form-control"></textarea>
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label asp-for="HorarioApertura" class="form-label">Horario Apertura</label>
+                    <input asp-for="HorarioApertura" type="time" class="form-control" />
+                    <span asp-validation-for="HorarioApertura" class="text-danger"></span>
+                </div>
+                 <div class="col-md-6">
+                    <label asp-for="HorarioCierre" class="form-label">Horario Cierre</label>
+                    <input asp-for="HorarioCierre" type="time" class="form-control" />
+                    <span asp-validation-for="HorarioCierre" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" asp-for="Activo" />
+                <label class="form-check-label" asp-for="Activo">
+                    Habilitado para Reservas
+                </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Actualizar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

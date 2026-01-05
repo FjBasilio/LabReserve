@@ -1,0 +1,51 @@
+@model LabReserve.Models.Mantenimiento
+@{
+    ViewData["Title"] = "Registrar Mantenimiento";
+}
+
+<div class="container mt-4">
+    <h2>Registrar Mantenimiento</h2>
+    <h4>Recurso: @Model.RecursoNombre</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Mantenimiento">
+                <input type="hidden" asp-for="RecursoId" />
+                
+                <div class="mb-3">
+                    <label class="form-label">Estado Actual</label>
+                    <input type="text" class="form-control" value="@Model.EstadoAnterior" disabled />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="EstadoNuevo" class="control-label">Nuevo Estado</label>
+                    <select asp-for="EstadoNuevo" class="form-select">
+                        <option value="Mantenimiento">En Mantenimiento</option>
+                        <option value="Fuera de Servicio">Fuera de Servicio</option>
+                        <option value="Reparación">En Reparación</option>
+                    </select>
+                    <span asp-validation-for="EstadoNuevo" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Observaciones" class="control-label">Motivo / Observaciones</label>
+                    <textarea asp-for="Observaciones" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Observaciones" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="CancelarFuturas" name="CancelarFuturas" value="true" checked />
+                    <label class="form-check-label" for="CancelarFuturas">
+                        Cancelar todas las reservas futuras confirmada para este recurso
+                    </label>
+                    <div class="form-text text-danger">Esta acción no se puede deshacer. Los usuarios serán notificados (si aplica).</div>
+                </div>
+
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-warning">Registrar Mantenimiento</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

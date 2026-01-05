@@ -1,0 +1,42 @@
+@model IEnumerable<PersonaDto>
+
+@{
+    ViewData["Title"] = "Personas";
+}
+
+<h2>Personas</h2>
+
+<form asp-action="Mostrar" method="post">
+    <button type="submit" class="btn btn-primary">
+        Mostrar personas
+    </button>
+</form>
+
+@if (Model != null && Model.Any())
+{
+    <hr />
+
+<div class="col-12">
+    <div class="row">
+        <div class="col-4">
+            <table class="table table-bordered mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model)
+                    {
+                        <tr>
+                            <td>@p.IdPersona</td>
+                            <td>@p.Nombre</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+}
