@@ -15,6 +15,7 @@ publish/
 *.suo
 
 # App settings sensibles
+appsettings.json
 appsettings.Development.json
 appsettings.Production.json
 

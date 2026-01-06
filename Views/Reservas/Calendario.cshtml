@@ -10,33 +10,62 @@
 <div id="calendar"></div>
 
 @section Scripts {
-    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
+
+    <!-- FullCalendar -->
+    <script src="~/lib/fullcalendar/index.global.min.js"></script>
+
+    <!-- Base URL dinámica (funciona en / y en /LabReserve) -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        const baseUrl = '@Url.Content("~/")';
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
             var calendarEl = document.getElementById('calendar');
+
             var calendar = new FullCalendar.Calendar(calendarEl, {
                 initialView: 'dayGridMonth',
                 locale: 'es',
+
                 headerToolbar: {
                     left: 'prev,next today',
                     center: 'title',
                     right: 'dayGridMonth,timeGridWeek,timeGridDay'
                 },
-                events: '/Reservas/GetReservas',
-                select: function(info) {
+
+                selectable: true,
+
+                // 🔥 RUTA CORREGIDA
+                events: baseUrl + 'Reservas/GetReservas',
+
+                select: function (info) {
                     var start = info.startStr;
                     var end = info.endStr;
-                    window.location.href = '/Reservas/Create?start=' + encodeURIComponent(start) + '&end=' + encodeURIComponent(end);
+
+                    window.location.href =
+                        baseUrl + 'Reservas/Create?start=' +
+                        encodeURIComponent(start) +
+                        '&end=' +
+                        encodeURIComponent(end);
                 },
-                eventDidMount: function(info) {
-                    var tooltip = new bootstrap.Tooltip(info.el, {
-                        title: info.event.title + ' (' + info.event.start.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) + ' - ' + info.event.end.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) + ')',
+
+                eventDidMount: function (info) {
+                    new bootstrap.Tooltip(info.el, {
+                        title:
+                            info.event.title +
+                            ' (' +
+                            info.event.start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) +
+                            ' - ' +
+                            info.event.end.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) +
+                            ')',
                         placement: 'top',
                         trigger: 'hover',
                         container: 'body'
                     });
                 }
             });
+
             calendar.render();
         });
     </script>
